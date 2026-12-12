@@ -2,6 +2,12 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
     "allow": [
+      "Write(*.md)",
+      "Write(docs/*)",
+      "Write(docs/**)",
+      "Edit(*.md)",
+      "Edit(docs/*)",
+      "Edit(docs/**)",
       "Bash(make verify)",
       "Bash(make lint)",
       "Bash(make typecheck)",
