@@ -1,0 +1,13 @@
+{
+  "name": "enterprise-search-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Factory scripts only — the app itself is Python",
+  "type": "module",
+  "scripts": {
+    "factory:wt": "node scripts/factory/worktree.mjs",
+    "factory:trace": "node scripts/factory/trace-report.mjs",
+    "secrets:scan": "node scripts/factory/scan-secrets.mjs --all",
+    "prepare": "git config core.hooksPath .githooks"
+  }
+}
