@@ -3,8 +3,12 @@
 // (ruff lint + format-check + pyright + pytest + coverage) passes. Same command CI runs.
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
 import { join } from "node:path";
 import { block, log, projectDir, readPayload } from "./lib.mjs";
+
+const nvmBin = join(homedir(), ".nvm/versions/node/v22.23.2/bin");
+process.env.PATH = `${nvmBin}:/usr/local/opt/python@3.11/bin:/usr/local/bin:/usr/bin:/bin:${process.env.PATH ?? ""}`;
 
 const payload = await readPayload();
 
