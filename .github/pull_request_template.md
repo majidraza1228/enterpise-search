@@ -8,8 +8,8 @@ Spec: `specs/TASK-NNN-...md`
 - [ ] AC1 ... (test: `...`)
 
 ## Factory gates
-- [ ] `make verify` passes locally (enforced by the Stop hook)
-- [ ] CI green (secrets, lint, typecheck, tests, coverage, spec check)
+- [ ] `npm run verify` passes locally (enforced by the Stop hook)
+- [ ] CI green (lint, typecheck, tests, coverage, spec check)
 - [ ] Reviewer agent verdict: APPROVE (pasted below)
 
 ## Trace and test output

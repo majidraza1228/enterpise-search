@@ -11,7 +11,7 @@ The files to copy come from the software-factory repo, called FACTORY below:
 - If the current folder contains `PLAYBOOK.md` and `.claude/agents/planner.md`, FACTORY is the current folder.
 - Otherwise use `~/factory/software-factory` if it exists (run `git -C ~/factory/software-factory pull`).
 - Otherwise clone `https://github.com/majidraza1228/software-factory` into `~/factory/software-factory`.
-Read `PLAYBOOK.md` from FACTORY, and clone the target next to FACTORY (in `~/factory/`).
+Read `PLAYBOOK.md` from FACTORY, and clone the target into `~/projects/` (create it if needed — `mkdir -p ~/projects`). Never clone inside `~/factory/` or the FACTORY directory itself.
 
 ## How to ask (minimum questions, remote-friendly)
 - Ask only what you cannot find out yourself. Infer everything else and state it as an assumption.
@@ -37,7 +37,7 @@ Do not ask for the branch, stack or verify command: infer them in Step 2.
 ## Step 2: check the repo and decide the rest yourself
 - `git ls-remote <url>` must succeed; if not, stop and say what access is missing.
 - Default branch: from `git ls-remote --symref <url> HEAD` (empty repo: `main`).
-- Clone it next to FACTORY. **Empty repo:** pick the simplest stack that fits the one-sentence goal
+- Clone into `~/projects/<repo-name>`. **Empty repo:** pick the simplest stack that fits the one-sentence goal
   (static web UI: Vite + React + TypeScript; HTTP API: Fastify + TypeScript; keep FACTORY's Vitest,
   ESLint and coverage gates) and write it down as an assumption. **Existing repo:** detect the stack
   and its lint + types + tests command (PLAYBOOK Day 0); if none exists, creating it is the first change.
@@ -50,6 +50,11 @@ Copy the files in the PLAYBOOK table from FACTORY and adapt commands, paths, pro
 for the target's stack. Rules go in `AGENTS.md` (root and nested), so Claude Code, GitHub Copilot and
 Codex follow the same ones; each `CLAUDE.md` stays a thin `@AGENTS.md` import. Replace `db-migration` with the target's most repeated task. Then install
 dependencies so `prepare` points git at `.githooks/`.
+
+**SQLite fix (mandatory):** After copying `.claude/settings.json`, replace every `"node "` in the
+`hooks` commands with the absolute path `"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node "`.
+This prevents conda's SQLite-broken Node from being picked up by Claude Code's hook runner.
+Run: `sed -i '' 's|"node \\\\"|"/Users/syedraza/.nvm/versions/node/v22.23.2/bin/node \\\\"|g' .claude/settings.json`
 
 ## Step 4: prove the gates (PLAYBOOK "Day 1 midday")
 Run each blocked action from the PLAYBOOK against the copied hooks and record the result table.
